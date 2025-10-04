@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "AllowBedrockAgentInvoke",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "bedrock.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:*:*:function:bedrock-agent-datetime-function",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "${AWS_ACCOUNT_ID}"
+        },
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:bedrock:*:${AWS_ACCOUNT_ID}:agent/*"
+        }
+      }
+    }
+  ]
+}

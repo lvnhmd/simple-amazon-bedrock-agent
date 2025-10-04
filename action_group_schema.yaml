@@ -1,0 +1,43 @@
+openapi: 3.0.0
+info:
+  title: Time API
+  version: 1.0.0
+  description: API to get the current date and time for Bedrock agent integration
+paths:
+  /get-current-date-and-time:
+    get:
+      summary: Gets the current date and time
+      description: Retrieves the current date in YYYY-MM-DD format and time in HH:MM:SS format with UTC timezone
+      operationId: getDateAndTime
+      responses:
+        '200':
+          description: Successfully retrieved the current date and time
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                    description: The current date in YYYY-MM-DD format
+                    example: "2025-02-10"
+                  time:
+                    type: string
+                    format: time
+                    description: The current time in HH:MM:SS format (UTC)
+                    example: "14:30:25"
+                required:
+                  - date
+                  - time
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message describing what went wrong
+                    example: "Failed to retrieve current date and time"
